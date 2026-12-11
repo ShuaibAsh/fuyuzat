@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Fuyūḍāt al-Muḥammadiyya</title>
+<meta name="claude:search" content="Version interactive du recueil d’invocations Al-Fuyūḍāt al-Muḥammadiyya, en ourdou, anglais, français et arabe. On trouve l’invocation par besoin (guérison, protection, subsistance, angoisse, famille, études), par moment de prière, par Beau Nom d’Allah ou par parcours spirituel ; chaque waẓīfa a sa page avec texte arabe vocalisé, compteur de tasbīḥ et ajout au wird quotidien. Mise en page de livre de prières, vert profond, or et papier blanc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  recueillie : un livre de wird qu'on garde près du tapis de prière
+   IDEA   le livret de prières imprimé : bandeau vert, filets dorés, invocation arabe au centre, consigne au-dessous
+   PICTURE la rosace dorée à huit pointes sur le vert ; dans les chapitres, chaque invocation est une carte avec son compteur
+   COLOUR vert profond #0F3B2E (dominant), or #B48A3C (support), papier blanc #FFFDF9, carmin #8E2B2B pour les nombres de répétitions
+   TYPE   Amiri pour l'arabe, Noto Nastaliq Urdu pour l'ourdou, EB Garamond pour l'anglais et le français
+   LAYOUT bandeau vert + rosace ; sommaire en quatre parties ; chapitre : plan collant à gauche, texte à droite ; téléphone : une colonne */
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF9,#0c1512);--paper:light-dark(#F6F1E6,#13201b);--ink:light-dark(#1d2420,#e9e4d6);--soft:light-dark(#5e6660,#a9b0a6);--green:light-dark(#0F3B2E,#0F3B2E);--gold:light-dark(#A27A30,#d2ab5e);--red:light-dark(#8E2B2B,#e48d7d);--line:light-dark(#e3dccb,#26352f);--card:light-dark(#fff,#16241f);--acc:light-dark(#0F3B2E,#d2ab5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.ar,.ari{font-family:Amiri,"Scheherazade New","Noto Naskh Arabic",serif}
+.ari{font-size:1.12em;color:var(--acc)}
+html[lang=ur] body{font-family:"Noto Nastaliq Urdu",Amiri,serif;font-size:16px;line-height:2.25}
+html[lang=ar] body{font-family:Amiri,serif;font-size:19px;line-height:1.9}
+html[lang=ur] .ari,html[lang=ar] .ari{font-size:1.05em}
+header{position:sticky;top:0;z-index:20;background:var(--green);color:#F4EEDD;border-bottom:2px solid #B48A3C}
+header .wrap{display:flex;align-items:center;gap:10px 22px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Amiri,serif;font-size:24px;font-weight:700;line-height:1.2}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 12px;border-radius:4px;min-height:42px;display:inline-flex;align-items:center}
+nav a:hover{background:rgb(255 255 255/.1)}
+nav a[aria-current=page]{background:#F4EEDD;color:#0F3B2E}
+nav .n{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-inline-start:6px;border-radius:11px;background:#B48A3C;color:#0F3B2E;font-size:13px;line-height:1;padding:0 6px}
+.tools{display:flex;gap:10px;align-items:center;margin-inline-start:auto;flex-wrap:wrap}
+.q{position:relative}
+.q input{font:inherit;font-size:16px;width:220px;padding:8px 12px 8px 36px;border-radius:4px;border:1px solid #B48A3C;background:rgb(255 255 255/.08);color:#F4EEDD;min-height:42px}
+html[dir=rtl] .q input{padding:8px 36px 8px 12px}
+.q input::placeholder{color:#cfd8cf}
+.q svg{position:absolute;inset-inline-start:11px;top:50%;translate:0 -50%;color:#d9b76e}
+.lang{display:inline-flex;border:1px solid #B48A3C;border-radius:4px;overflow:hidden}
+.lang button{background:none;border:0;color:#F4EEDD;padding:6px 10px;min-height:40px;cursor:pointer;font-size:15px}
+.lang button+button{border-inline-start:1px solid #B48A3C}
+.lang button[aria-pressed=true]{background:#B48A3C;color:#0F3B2E}
+.lang [data-l=ur]{font-family:"Noto Nastaliq Urdu",serif;font-size:13px}
+.lang [data-l=ar]{font-family:Amiri,serif;font-size:16px}
+.view{display:none}.view.on{display:block}
+/* accueil */
+.hero{background:var(--green);color:#F4EEDD;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding-block:clamp(26px,4vw,52px)}
+.hero h1{font-family:Amiri,serif;font-weight:700;font-size:clamp(44px,6vw,76px);line-height:1.25;margin:0;color:#F4EEDD;direction:rtl;text-align:start}
+html[dir=ltr] .hero h1{text-align:left}
+.hero .t2{font-size:clamp(22px,2.4vw,28px);margin:6px 0 0;color:#e7d6a8;line-height:1.3}
+.hero p{max-width:58ch;margin:14px 0 0;color:#dfe5dc}
+.hero .by{margin-top:16px;font-size:16px;color:#cdd6cb}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid var(--gold);background:var(--gold);color:#132c22;text-decoration:none;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:inherit}
+.hero .btn.ghost{color:#F4EEDD;border-color:#B48A3C}
+.rose{width:100%;max-width:440px;margin-inline:auto;display:block;aspect-ratio:1}
+@media(prefers-reduced-motion:no-preference){.rose .spin{animation:spin 240s linear infinite;transform-origin:200px 200px}@keyframes spin{to{transform:rotate(360deg)}}}
+.band{padding-block:clamp(26px,4vw,52px)}
+h2.sec{font-size:clamp(28px,3vw,36px);font-weight:500;margin:0 0 6px;color:var(--acc);line-height:1.15}
+.lede{color:var(--soft);margin:0 0 20px;max-width:65ch}
+.intro{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.part{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px 12px}
+.part h3{margin:0 0 10px;font-size:20px;font-weight:600;line-height:1.3;display:flex;gap:10px;align-items:baseline}
+.part h3 a{text-decoration:none}
+.part h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.part h3 span{color:var(--gold);font-size:15px;white-space:nowrap}
+.ch{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line);text-decoration:none}
+.ch:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.ch i{font-style:normal;color:var(--gold);font-size:22px;text-align:center;font-variant-numeric:lining-nums}
+.ch b{font-weight:500;display:block;line-height:1.35}
+.ch small{display:block;font-family:"Noto Nastaliq Urdu",serif;font-size:13px;color:var(--soft);line-height:2;direction:rtl;text-align:start}
+html[lang=ur] .ch small{display:none}
+.ch.sub{padding-inline-start:2.6em}
+.st{font-size:12px;letter-spacing:.02em;padding:2px 8px;border-radius:10px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.st.ok{border-color:var(--acc);color:var(--acc)}
+/* chapitre */
+.chap{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;font-size:15px;line-height:1.35;padding-inline-end:6px}
+.toc summary{cursor:pointer;color:var(--gold);min-height:40px;display:flex;align-items:center;list-style:none}
+.toc a{display:block;text-decoration:none;padding:5px 8px;border-radius:3px;border-inline-start:2px solid transparent}
+.toc a.h3{padding-inline-start:20px;color:var(--soft);font-size:14px}
+.toc a:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+html[lang=ur] .toc{line-height:2}
+.chead{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:10px}
+.chead .k{color:var(--gold);font-size:15px}
+.chead h1{font-size:clamp(32px,4vw,46px);font-weight:500;line-height:1.15;margin:4px 0 0;color:var(--acc)}
+html[lang=ur] .chead h1,html[lang=ar] .chead h1{line-height:1.8}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;font-size:15px;color:var(--soft)}
+.opts label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:36px}
+.opts input{width:18px;height:18px;accent-color:var(--acc)}
+.note{background:color-mix(in srgb,var(--gold) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:5px;padding:10px 14px;font-size:15px;margin:12px 0}
+.txt{max-width:72ch}
+.txt h2{font-size:27px;font-weight:500;color:var(--acc);margin:34px 0 10px;line-height:1.25;display:flex;align-items:center;gap:12px}
+.txt h2::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.5}
+.txt h3{font-size:20px;font-weight:600;margin:24px 0 6px;line-height:1.35}
+.txt h1.p{font-size:15px;font-weight:500;color:var(--gold);margin:16px 0 0}
+.txt p{margin:0 0 .8em}
+.txt .li{display:grid;grid-template-columns:2em minmax(0,1fr);margin:0 0 .5em}
+.txt .li i{font-style:normal;color:var(--gold);font-variant-numeric:lining-nums}
+.txt .ref{font-size:14.5px;color:var(--soft);margin:-.2em 0 1em}
+.txt .ur{display:block;font-family:"Noto Nastaliq Urdu",serif;font-size:15px;line-height:2.2;color:var(--soft);direction:rtl;text-align:right;border-inline-start:2px solid var(--line);padding-inline-start:10px;margin-top:4px}
+html[lang=ur] .txt .ur:not(.qtr){display:none}
+html[lang=ur] .txt h2,html[lang=ur] .txt h3,html[lang=ar] .txt h2{line-height:1.9}
+.du{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:12px 0 18px;padding:18px 20px 10px;position:relative;scroll-margin-top:90px}
+.du::before{content:"";position:absolute;inset:4px;border:1px solid var(--gold);border-radius:5px;opacity:.28;pointer-events:none}
+.du .ar{direction:rtl;text-align:center;font-size:clamp(23px,2.6vw,28px);line-height:2.05;margin:0}
+.du .poem{white-space:pre-line}
+.du .qar{font-family:"Amiri Quran",Amiri,serif;line-height:2.35;text-align:justify;text-align-last:center}
+.vn{color:var(--gold);font-family:Amiri,serif;white-space:nowrap}
+.qref{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--gold);margin:-4px 0 6px;position:relative;z-index:1}
+.qref .ar{font-family:Amiri,serif;font-size:17px;direction:rtl}
+.qtr{margin:-6px 0 20px;padding:12px 16px;border-inline-start:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:0 6px 6px 0}
+.qtr p{margin:0 0 .35em}
+.qpre{color:var(--soft);font-family:Amiri,serif}
+.qpost{font-family:"Noto Nastaliq Urdu",serif;font-size:.55em;color:var(--red);white-space:nowrap}
+.qtr sup{color:var(--gold);font-variant-numeric:lining-nums;margin-inline-end:3px}
+.qtr .qs{display:block;font-size:13.5px;color:var(--soft);margin-top:6px}
+.qtr.ur{direction:rtl;font-family:"Noto Nastaliq Urdu",serif;line-height:2.3;font-size:16px}
+.du .ar sup{font-size:.5em;color:var(--gold)}
+.du.li .ar{text-align:start}
+.txt .du.li{display:block;margin:12px 0 18px}
+.du footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);position:relative;z-index:1}
+.cnt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 6px;border-radius:24px;border:1px solid var(--acc);background:transparent;cursor:pointer;color:var(--acc);font-variant-numeric:tabular-nums;font-family:"EB Garamond",serif;font-size:16px}
+.cnt svg{flex:none}
+.cnt>span{direction:ltr;unicode-bidi:isolate}
+.cnt.done{background:var(--green);color:#F4EEDD}
+.cnt .tg{color:var(--red);font-size:14px}
+.cnt.done .tg{color:#e7d6a8}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--soft)}
+.ib:hover{border-color:var(--gold);color:var(--gold)}
+.ib[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pn a{color:var(--acc);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+/* wird */
+.wtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin:18px 0 22px}
+.ring{width:96px;height:96px}
+.wtop b{font-size:26px;font-weight:500;display:block;line-height:1.2}
+.wtop span{color:var(--soft)}
+.wsrc{font-size:14px;color:var(--soft);text-decoration:none;margin-inline-end:auto}
+.wsrc:hover{color:var(--gold)}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:28px;text-align:center;color:var(--soft)}
+/* recherche */
+.res a{display:block;text-decoration:none;padding:12px 4px;border-bottom:1px solid var(--line)}
+.res a:hover{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.res small{color:var(--gold);display:block;font-size:14px}
+.res .ar{direction:rtl;font-size:21px;line-height:1.9;display:block}
+mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:2px}
+.foot{background:var(--green);color:#dfe5dc;margin-top:40px;border-top:2px solid #B48A3C;font-size:15px}
+.foot .wrap{padding-block:22px;display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:#e7d6a8}
+.load{padding:60px 0;text-align:center;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+/* ---- navigation par usage ---- */
+.hs{padding-block:clamp(28px,4vw,52px)}
+.hs+.hs{border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px}
+.shead .lede{margin:0}
+.tile{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px;position:relative;transition:border-color .2s,translate .2s}
+a.tile:hover{border-color:var(--gold);translate:0 -2px}
+.tile .w{font-family:Amiri,serif;font-size:30px;line-height:1.6;color:var(--acc);direction:rtl;text-align:start}
+.tile b{font-weight:600;line-height:1.3;font-size:18px}
+.tile small{color:var(--soft);font-size:14px;line-height:1.4}
+.tile.hl{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.moms{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.needs .tile{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:92px}
+.needs .tile>span:first-child{display:flex;flex-direction:column}
+.needs .tile .w{font-size:36px;opacity:.85}
+.nband{background:var(--green);color:#F4EEDD;border-top:2px solid #B48A3C!important;border-bottom:2px solid #B48A3C}
+.nband h2.sec{color:#F4EEDD}.nband .lede{color:#cdd6cb}
+.nband .btn.ghost{color:#F4EEDD;border-color:#B48A3C}
+.nrow{display:flex;flex-wrap:wrap;gap:8px;max-height:252px;overflow:hidden;mask-image:linear-gradient(#000 70%,transparent)}
+.nrow a{font-family:Amiri,serif;font-size:24px;line-height:1.7;text-decoration:none;border:1px solid rgb(180 138 60/.55);border-radius:6px;padding:2px 14px;color:#F4EEDD}
+.nrow a:hover{background:rgb(255 255 255/.08);border-color:#d9b76e}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{gap:6px}
+.bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.pa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.more{color:var(--acc);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.pbar{display:flex;align-items:center;gap:12px;max-width:420px;margin-top:14px}
+.pbar small{color:var(--soft);white-space:nowrap}
+.today{display:flex;flex-wrap:wrap;gap:12px;margin-top:-28px;position:relative;z-index:2}
+.tw{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 18px;text-decoration:none;box-shadow:0 6px 20px rgb(0 0 0/.08);min-height:72px}
+.tw:hover{border-color:var(--gold)}
+.tw .ring{width:48px;height:48px}
+.tw small{display:block;color:var(--gold);font-size:14px}
+.tw b{font-weight:600;line-height:1.3}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.fc{display:flex;flex-direction:column;gap:3px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;position:relative;transition:border-color .2s}
+.fc:hover{border-color:var(--gold)}
+.fc small{color:var(--gold);font-size:14px;line-height:1.35}
+.fc b{font-weight:600;font-size:18px;line-height:1.3}
+.fc .fa{font-family:Amiri,serif;font-size:20px;line-height:1.9;color:var(--soft);direction:rtl;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc em{font-style:normal;color:var(--soft);font-size:14px;margin-top:auto}
+.fc .sn{position:absolute;top:12px;inset-inline-end:12px;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:14px;font-variant-numeric:lining-nums}
+.fc.done .sn{background:var(--gold);color:#132c22}
+.fc:has(.sn) b,.fc:has(.sn) small{padding-inline-end:34px}
+.grp{margin:30px 0 12px;font-size:21px;font-weight:500;color:var(--acc);line-height:1.35}
+.crumb{font-size:15px;color:var(--soft)}
+.crumb a,.chead .k a{color:var(--gold);text-decoration:none}
+.crumb a:hover,.chead .k a:hover{text-decoration:underline}
+.an1{display:block;font-family:Amiri,serif;font-size:1.25em;line-height:1.7;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:16px;padding:3px 12px;text-decoration:none;color:var(--soft);background:none;cursor:pointer;min-height:34px;display:inline-flex;align-items:center}
+a.chip:hover,button.chip:hover,.chip[aria-pressed=true]{border-color:var(--gold);color:var(--acc)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.chip.st0{cursor:default;border-style:dashed}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{color:var(--acc)}
+.fwrap{max-width:860px;margin-inline:auto}
+.fwrap .txt{max-width:none}
+.jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.jump small{color:var(--soft);margin-inline-end:4px}
+.pn a{flex-direction:column;align-items:flex-start;justify-content:center;max-width:48%;line-height:1.3}
+.pn a.r{align-items:flex-end;text-align:end;margin-inline-start:auto}
+.pn small{color:var(--soft);font-size:14px}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.nc{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px;text-align:center;position:relative;transition:border-color .2s}
+.nc:hover{border-color:var(--gold)}
+.nc[hidden]{display:none}
+.nc i{position:absolute;top:8px;inset-inline-start:12px;font-style:normal;color:var(--gold);font-size:14px;font-variant-numeric:lining-nums}
+.nc .an{font-family:Amiri,serif;font-size:34px;line-height:1.75;color:var(--acc)}
+.nc b{font-weight:600;line-height:1.3}
+.nc span{color:var(--soft);font-size:15px;line-height:1.35}
+.nc em{font-style:normal;font-size:14.5px;color:var(--ink);line-height:1.4;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.nfil{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+.nfil input{font:inherit;font-size:16px;max-width:360px;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.pth{margin-top:34px}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,260px);gap:14px 20px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--gold)}
+.ph .w{font-family:Amiri,serif;font-size:38px;color:var(--gold);line-height:1.5}
+.ph h2.sec{margin:0;font-size:clamp(24px,2.6vw,30px)}
+.ph small{color:var(--soft)}
+.ph .pbar{margin:0}
+.stps{list-style:none;margin:0;padding:0}
+.stp{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.stp .k{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);display:grid;place-items:center;cursor:pointer;font-size:15px;font-variant-numeric:lining-nums}
+.stp.done .k{background:var(--gold);color:#132c22}
+.stp a{text-decoration:none;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.stp a:hover b{text-decoration:underline;text-decoration-color:var(--gold)}
+.stp b{font-weight:500;line-height:1.3}
+.stp a small{color:var(--soft);font-size:14px}
+.stp em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+html[lang=ur] .tile b,html[lang=ur] .fc b,html[lang=ur] .stp b,html[lang=ur] .nc b,html[lang=ur] .nc span,html[lang=ur] .nc em,html[lang=ur] .fc small,html[lang=ur] .tile small{line-height:2}
+html[lang=ur] .chead .k,html[lang=ur] .crumb{line-height:2.2}
+@media(max-width:900px){.paths{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:auto minmax(0,1fr)}.ph .pbar{grid-column:1/-1}}
+@media(max-width:700px){.today{margin-top:14px}.needs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.needs .tile{flex-direction:column-reverse;align-items:flex-start;min-height:0}.needs .tile .w{font-size:28px}.moms{grid-template-columns:repeat(3,minmax(0,1fr))}.tile .w{font-size:24px}.tile b{font-size:16px}.pn a{max-width:100%}.stp{grid-template-columns:40px minmax(0,1fr)}.stp em{display:none}}
+@media(max-width:420px){.moms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:6px;padding:4px 12px}.parts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.rose{max-width:240px;order:-1}.q input{width:100%}.q{flex:1}.tools{width:100%;margin:0}header .wrap{gap:6px 10px}.brand b{font-size:20px}nav a{padding:6px 9px}.wtop{grid-template-columns:auto minmax(0,1fr)}.wtop .btn{grid-column:1/-1;justify-self:start}.ring{width:76px;height:76px}.du{padding:14px 12px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="#accueil" aria-label="Al-Fuyūḍāt al-Muḥammadiyya">
+<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#d9b76e" stroke-width="2"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="5"/></g></svg>
+<b>الفيوضات المحمدية</b></a>
+<nav><a href="#livre" data-ui="nav_book"></a><a href="#noms" data-ui="nav_names"></a><a href="#parcours" data-ui="nav_path"></a><a href="#wird"><span data-ui="nav_wird"></span><span class="n" id="wn">0</span></a></nav>
+<div class="tools">
+<form class="q" id="qf" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off"></form>
+<div class="lang" role="group" aria-label="Langue"><button data-l="ur">اردو</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="ar">عربي</button></div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="view" id="v-home">
+<div class="hero"><div class="wrap">
+<div>
+<h1>الفيوضات المحمدية</h1>
+<p class="t2" data-ui="sub"></p>
+<p data-ui="about"></p>
+<p class="by" data-ui="by"></p>
+<div class="acts"><button class="btn" data-scroll="#s-need" data-ui="find"></button><a class="btn ghost" href="#wird" data-ui="mywird"></a></div>
+</div>
+<svg class="rose" viewBox="0 0 400 400" aria-hidden="true">
+<defs><radialGradient id="rg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1c5a46"/><stop offset="1" stop-color="#0F3B2E"/></radialGradient>
+<g id="pt"><path d="M200 22 L222 150 L200 178 L178 150Z" fill="#B48A3C"/><path d="M200 22 L222 150 L200 178Z" fill="#d9b76e"/></g>
+<g id="pt2"><path d="M200 70 L212 160 L200 176 L188 160Z" fill="none" stroke="#d9b76e" stroke-width="1.4"/></g></defs>
+<circle cx="200" cy="200" r="196" fill="url(#rg)" stroke="#B48A3C" stroke-width="2"/>
+<g class="spin"><circle cx="200" cy="200" r="182" fill="none" stroke="#B48A3C" stroke-width="1" stroke-dasharray="2 7"/>
+<g id="stars"></g></g>
+<circle cx="200" cy="200" r="72" fill="#0F3B2E" stroke="#d9b76e" stroke-width="2"/>
+<circle cx="200" cy="200" r="64" fill="none" stroke="#B48A3C" stroke-width="1"/>
+<text x="200" y="214" text-anchor="middle" font-family="Amiri,serif" font-size="44" font-weight="700" fill="#F4EEDD">مُحَمَّد ﷺ</text>
+</svg>
+</div></div>
+<div class="wrap" id="h-today"></div>
+<div class="hs"><div class="wrap"><div class="shead"><div><h2 class="sec" data-ui="h_mom"></h2><p class="lede" data-ui="mom_lede"></p></div></div><div class="moms" id="h-mom"></div></div></div>
+<div class="hs" id="s-need"><div class="wrap"><div class="shead"><div><h2 class="sec" data-ui="h_need"></h2><p class="lede" data-ui="need_lede"></p></div></div><div class="needs" id="h-need"></div></div></div>
+<div class="hs nband"><div class="wrap"><div class="shead"><div><h2 class="sec" data-ui="h_names"></h2><p class="lede" data-ui="names_lede"></p></div><a class="btn ghost" href="#noms" data-ui="all_names"></a></div><div class="nrow" id="h-names"></div></div></div>
+<div class="hs"><div class="wrap"><div class="shead"><div><h2 class="sec" data-ui="h_path"></h2><p class="lede" data-ui="path_lede"></p></div></div><div class="paths" id="h-path"></div></div></div>
+<div class="hs"><div class="wrap"><div class="shead"><div><h2 class="sec" data-ui="h_book"></h2><p class="lede" data-ui="book_lede"></p></div></div><div class="intro" id="h-intro"></div><div class="parts" id="h-book"></div></div></div>
+</section>
+
+<section class="view" id="v-page"><div class="band"><div class="wrap" id="page"></div></div></section>
+
+<section class="view" id="v-search"><div class="band"><div class="wrap">
+<h2 class="sec" id="sh"></h2>
+<div class="res" id="res"></div>
+</div></div></section>
+<div class="load" id="load">Chargement · Loading · لوڈ ہو رہا ہے…</div>
+</main>
+<footer class="foot"><div class="wrap"><span data-ui="foot"></span><a href="https://www.minhajbooks.com/english/book/The-Blessings-of-Muhammad-PBUH/" data-ui="src"></a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const UI={
+fr:{nav_book:"Le livre",nav_names:"Les Noms",nav_path:"Parcours",nav_wird:"Mon wird",q:"Chercher une invocation…",sub:"Les effusions muḥammadiennes",about:"Le recueil de waẓā’if, d’adhkār et d’awrād du Shaykh-ul-Islām. Trouvez l’invocation qui répond à votre besoin, celle du moment de la prière, ou suivez un parcours spirituel pas à pas.",by:"Shaykh-ul-Islām Dr Muhammad Tahir-ul-Qadri · Minhaj-ul-Quran Publications",find:"Je cherche une invocation",mywird:"Mon wird du jour",h_mom:"Selon le moment",mom_lede:"Les waẓā’if de chaque prière, des prières surérogatoires et du vendredi.",h_need:"Je cherche…",need_lede:"Les waẓā’if du livre rassemblées par besoin, des chapitres de guérison et de protection aux Beaux Noms d’Allah.",h_names:"Les 99 Beaux Noms",names_lede:"Chaque Nom a sa fiche : sa vertu, le nombre de répétitions et sa pratique.",all_names:"Voir les 99 Noms",h_path:"Parcours spirituels",path_lede:"Les chapitres de cheminement se suivent étape par étape. Marquez chaque étape accomplie ; votre progression reste sur cet appareil.",h_book:"Le livre",book_lede:"Le recueil dans son ordre : quatre parties, douze chapitres, chacun divisé en fiches.",part:"Partie",chap:"Chapitre",tr_ok:"traduit",tr_no:"ourdou",show_ur:"Afficher l’ourdou original",notr:"Cette page n’est pas encore traduite en français : le texte ourdou original est affiché.",prev:"Précédent",next:"Suivant",add:"Ajouter à mon wird",rem:"Retirer de mon wird",copy:"Copier",copied:"Copié",reset:"Remettre à zéro",added:"Ajouté à votre wird",removed:"Retiré de votre wird",wird_lede:"Les invocations que vous avez ajoutées. Les compteurs repartent de zéro chaque jour ; tout reste sur cet appareil.",wird_empty:"Votre wird est vide. Ouvrez une fiche et touchez l’étoile sous une invocation pour l’ajouter.",done:"accomplies",today:"Aujourd’hui",reset_day:"Recommencer la journée",res:"Résultats pour",none:"Aucun résultat.",foot:"Texte : Al-Fuyūḍāt al-Muḥammadiyya, Minhaj-ul-Quran Publications, Lahore.",src:"Texte original sur minhajbooks.com",intro:"Introduction",inv:"invocations",inv1:"invocation",pages:"fiches",add_all:"Ajouter ces invocations à mon wird",added_all:"Invocations ajoutées à votre wird",step:"Étape",mark:"Marquer l’étape accomplie",marked:"Étape accomplie",cont:"Continuer",begin:"Commencer",resume:"Reprendre",all:"Tous",names_q:"Filtrer les Noms…",jump:"Dans cette fiche",open_wird:"Ouvrir mon wird",steps:"étapes",book:"Le livre",name_n:"Nom divin",start_book:"Commencer la lecture"},
+en:{nav_book:"The book",nav_names:"The Names",nav_path:"Paths",nav_wird:"My wird",q:"Search for an invocation…",sub:"The Muhammadan Effusions",about:"The Shaykh-ul-Islam’s collection of waẓā’if, adhkār and awrād. Find the invocation for your need or for the time of prayer, or follow a spiritual path step by step.",by:"Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri · Minhaj-ul-Quran Publications",find:"Find an invocation",mywird:"My daily wird",h_mom:"By time",mom_lede:"The waẓā’if of each prayer, of the voluntary prayers and of Friday.",h_need:"I am looking for…",need_lede:"The book’s waẓā’if gathered by need, from the chapters on healing and protection to the Most Beautiful Names of Allah.",h_names:"The 99 Most Beautiful Names",names_lede:"Each Name has its own page: its virtue, its number of repetitions and its practice.",all_names:"See the 99 Names",h_path:"Spiritual paths",path_lede:"The chapters of the spiritual journey are followed stage by stage. Mark each stage you complete; your progress stays on this device.",h_book:"The book",book_lede:"The collection in its own order: four parts and twelve chapters, each divided into pages.",part:"Part",chap:"Chapter",tr_ok:"translated",tr_no:"Urdu",show_ur:"Show the original Urdu",notr:"This page is not yet translated into English: the original Urdu text is shown.",prev:"Previous",next:"Next",add:"Add to my wird",rem:"Remove from my wird",copy:"Copy",copied:"Copied",reset:"Reset",added:"Added to your wird",removed:"Removed from your wird",wird_lede:"The invocations you have added. Counters start again from zero each day; everything stays on this device.",wird_empty:"Your wird is empty. Open a page and tap the star under an invocation to add it.",done:"completed",today:"Today",reset_day:"Start the day again",res:"Results for",none:"No results.",foot:"Text: Al-Fuyūḍāt al-Muḥammadiyya, Minhaj-ul-Quran Publications, Lahore.",src:"Original text on minhajbooks.com",intro:"Introduction",inv:"invocations",inv1:"invocation",pages:"pages",add_all:"Add these invocations to my wird",added_all:"Invocations added to your wird",step:"Stage",mark:"Mark this stage as done",marked:"Stage completed",cont:"Continue",begin:"Begin",resume:"Resume",all:"All",names_q:"Filter the Names…",jump:"On this page",open_wird:"Open my wird",steps:"stages",book:"The book",name_n:"Divine Name",start_book:"Start reading"},
+ur:{nav_book:"کتاب",nav_names:"اسمائے حسنیٰ",nav_path:"سلوک",nav_wird:"میرا ورد",q:"وظیفہ تلاش کریں…",sub:"فیوضاتِ محمدیہ ﷺ",about:"شیخ الاسلام کا مجموعۂ وظائف، اذکار و اوراد۔ اپنی ضرورت یا نماز کے وقت کا وظیفہ تلاش کریں، یا سلوک کے مراحل قدم بہ قدم طے کریں۔",by:"شیخ الاسلام ڈاکٹر محمد طاہرالقادری · منہاج القرآن پبلی کیشنز",find:"وظیفہ تلاش کریں",mywird:"میرا روزانہ ورد",h_mom:"اوقات کے مطابق",mom_lede:"ہر نماز، نوافل اور جمعہ کے وظائف۔",h_need:"مجھے چاہیے…",need_lede:"کتاب کے وظائف ضرورت کے مطابق: شفا اور حفاظت کے ابواب سے لے کر اللہ تعالیٰ کے اسمائے حسنیٰ تک۔",h_names:"اللہ تعالیٰ کے ننانوے اسمائے حسنیٰ",names_lede:"ہر اسم کا الگ صفحہ: اس کی تاثیر، تعداد اور معمول۔",all_names:"تمام اسماء دیکھیں",h_path:"سلوک کے مراحل",path_lede:"سلوک کے ابواب مرحلہ وار طے کیے جاتے ہیں۔ ہر مکمل مرحلے پر نشان لگائیں؛ آپ کی پیش رفت اسی آلے پر محفوظ رہتی ہے۔",h_book:"کتاب",book_lede:"کتاب اپنی اصل ترتیب میں: چار حصے اور بارہ ابواب، ہر باب الگ صفحات میں۔",part:"حصہ",chap:"باب",tr_ok:"ترجمہ",tr_no:"اردو",show_ur:"اصل اردو متن",notr:"",prev:"پچھلا",next:"اگلا",add:"میرے ورد میں شامل کریں",rem:"ورد سے نکالیں",copy:"نقل کریں",copied:"نقل ہو گیا",reset:"صفر کریں",added:"ورد میں شامل ہو گیا",removed:"ورد سے نکال دیا گیا",wird_lede:"آپ کے منتخب وظائف۔ شمار ہر روز صفر سے شروع ہوتا ہے؛ سب کچھ اسی آلے پر محفوظ رہتا ہے۔",wird_empty:"آپ کا ورد خالی ہے۔ کوئی صفحہ کھولیں اور وظیفے کے نیچے ستارے کو دبائیں۔",done:"مکمل",today:"آج",reset_day:"دن دوبارہ شروع کریں",res:"تلاش کے نتائج:",none:"کوئی نتیجہ نہیں۔",foot:"متن: الفیوضات المحمدیہ، منہاج القرآن پبلی کیشنز، لاہور۔",src:"اصل متن minhajbooks.com پر",intro:"ابتدائیہ",inv:"وظائف",inv1:"وظیفہ",pages:"صفحات",add_all:"یہ وظائف میرے ورد میں شامل کریں",added_all:"وظائف ورد میں شامل ہو گئے",step:"مرحلہ",mark:"مرحلہ مکمل ہوا",marked:"مرحلہ مکمل",cont:"جاری رکھیں",begin:"آغاز کریں",resume:"دوبارہ کھولیں",all:"سب",names_q:"اسماء میں تلاش…",jump:"اس صفحے میں",open_wird:"میرا ورد کھولیں",steps:"مراحل",book:"کتاب",name_n:"اسمِ الٰہی",start_book:"پڑھنا شروع کریں"},
+ar:{nav_book:"الكتاب",nav_names:"الأسماء الحسنى",nav_path:"السلوك",nav_wird:"وردي",q:"ابحث عن ذكر…",sub:"الفيوضات المحمدية",about:"مجموعة شيخ الإسلام في الوظائف والأذكار والأوراد. اعثر على الذكر الذي يناسب حاجتك أو وقت الصلاة، أو اسلك طريقًا روحيًا مرحلةً بعد مرحلة.",by:"شيخ الإسلام الدكتور محمد طاهر القادري · منشورات منهاج القرآن",find:"ابحث عن ذكر",mywird:"وردي اليومي",h_mom:"بحسب الوقت",mom_lede:"وظائف كل صلاة، والنوافل، ويوم الجمعة.",h_need:"أبحث عن…",need_lede:"وظائف الكتاب مجموعةً بحسب الحاجة، من أبواب الشفاء والتحصين إلى أسماء الله الحسنى.",h_names:"أسماء الله الحسنى التسعة والتسعون",names_lede:"لكل اسم صفحته: فضله وعدد تكراره وطريقة المداومة عليه.",all_names:"عرض الأسماء كلها",h_path:"مراحل السلوك",path_lede:"تُسلك أبواب السلوك مرحلةً بعد مرحلة. علِّم كل مرحلة أتممتها؛ ويبقى تقدّمك على هذا الجهاز.",h_book:"الكتاب",book_lede:"الكتاب بترتيبه: أربعة أقسام واثنا عشر بابًا، كل باب مقسّم إلى صفحات.",part:"القسم",chap:"الباب",tr_ok:"مترجم",tr_no:"أردو",show_ur:"إظهار النص الأردي الأصلي",notr:"لم تُترجم هذه الصفحة إلى العربية بعد: يُعرض النص الأردي الأصلي.",prev:"السابق",next:"التالي",add:"أضف إلى وردي",rem:"احذف من وردي",copy:"نسخ",copied:"تم النسخ",reset:"تصفير",added:"أضيف إلى وردك",removed:"حُذف من وردك",wird_lede:"الأدعية التي أضفتها. تبدأ العدّادات من الصفر كل يوم، وتبقى كلها على هذا الجهاز.",wird_empty:"وردك فارغ. افتح صفحة واضغط النجمة تحت الذكر لإضافته.",done:"مكتملة",today:"اليوم",reset_day:"ابدأ اليوم من جديد",res:"نتائج البحث عن",none:"لا نتائج.",foot:"النص: الفيوضات المحمدية، منشورات منهاج القرآن، لاهور.",src:"النص الأصلي على minhajbooks.com",intro:"المقدمة",inv:"أذكار",inv1:"ذكر",pages:"صفحات",add_all:"أضف هذه الأذكار إلى وردي",added_all:"أضيفت الأذكار إلى وردك",step:"المرحلة",mark:"علِّم المرحلة منجزة",marked:"مرحلة منجزة",cont:"تابع",begin:"ابدأ",resume:"تابع القراءة",all:"الكل",names_q:"ابحث في الأسماء…",jump:"في هذه الصفحة",open_wird:"افتح وردي",steps:"مراحل",book:"الكتاب",name_n:"اسم إلهي",start_book:"ابدأ القراءة"}};
+const NEEDS={
+heal:{w:"شفاء",fr:"Guérison",en:"Healing",ur:"شفا",ar:"الشفاء"},
+protect:{w:"حفظ",fr:"Protection",en:"Protection",ur:"حفاظت",ar:"الحفظ والتحصين"},
+calm:{w:"سكينة",fr:"Peur, tristesse, angoisse",en:"Fear, grief and anxiety",ur:"خوف، غم اور پریشانی",ar:"الخوف والحزن والهمّ"},
+rizq:{w:"رزق",fr:"Subsistance et dettes",en:"Provision and debt",ur:"رزق اور قرض",ar:"الرزق والدَّين"},
+family:{w:"أسرة",fr:"Famille et enfants",en:"Family and children",ur:"گھر اور اولاد",ar:"الأسرة والأولاد"},
+study:{w:"علم",fr:"Études et mémoire",en:"Study and memory",ur:"علم اور حافظہ",ar:"العلم والحفظ"},
+heart:{w:"قلب",fr:"Purifier le cœur",en:"Purifying the heart",ur:"تزکیۂ قلب",ar:"تزكية القلب"},
+forgive:{w:"مغفرة",fr:"Pardon des péchés",en:"Forgiveness of sins",ur:"گناہوں کی مغفرت",ar:"مغفرة الذنوب"},
+honour:{w:"نصر",fr:"Aide, succès et honneur",en:"Help, success and honour",ur:"نصرت، کامیابی اور عزت",ar:"النصر والتوفيق والعزة"},
+prayer:{w:"دبر الصلوات",fr:"Après chaque prière",en:"After every prayer",ur:"ہر نماز کے بعد",ar:"دبر كل صلاة"},
+friday:{w:"الجمعة",fr:"Le vendredi",en:"Friday",ur:"جمعہ",ar:"يوم الجمعة"}};
+const MOMS=[
+{go:"f-158-4-b5",w:"الفجر",fr:"Fajr",en:"Fajr",ur:"فجر",ar:"الفجر"},
+{go:"f-158-53",w:"الظهر والعصر",fr:"Ẓuhr et ʿAṣr",en:"Ẓuhr and ʿAṣr",ur:"ظہر و عصر",ar:"الظهر والعصر"},
+{go:"f-158-77",w:"المغرب",fr:"Maghrib",en:"Maghrib",ur:"مغرب",ar:"المغرب"},
+{go:"f-158-108",w:"العشاء",fr:"ʿIshā’",en:"ʿIshā’",ur:"عشاء",ar:"العشاء"},
+{go:"t-prayer",tag:"prayer"},
+{go:"f-158-144-b145",w:"التهجد",fr:"Tahajjud",en:"Tahajjud",ur:"تہجد",ar:"التهجد"},
+{go:"f-158-144-b158",w:"الإشراق والضحى",fr:"Ishrāq et Ḍuḥā",en:"Ishrāq and Ḍuḥā",ur:"اشراق و چاشت",ar:"الإشراق والضحى"},
+{go:"f-158-144-b172",w:"الأوابين",fr:"Awwābīn",en:"Awwābīn",ur:"اوابین",ar:"الأوابين"},
+{go:"t-friday",tag:"friday"}];
+const PATHS=[
+{s:"159",w:"النفس",fr:"Les sept états de l’âme",en:"The seven states of the self",ur:"نفس کے سات مراتب",ar:"مراتب النفس السبع"},
+{s:"160",w:"النسبة",fr:"Les sept affiliations spirituelles",en:"The seven spiritual affiliations",ur:"سات روحانی نسبتیں",ar:"النِّسَب الروحية السبع"},
+{s:"161",w:"محمد ﷺ",fr:"Les vingt étapes de l’affiliation muḥammadienne",en:"The twenty stages of the Muhammadan affiliation",ur:"نسبتِ محمدی ﷺ کے بیس مراحل",ar:"المراحل العشرون للنسبة المحمدية"}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem('fuy:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fuy:'+k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let lang=ls.get('lang',null);if(!['fr','en','ur','ar'].includes(lang)){const n=(navigator.language||'fr').slice(0,2);lang=['fr','en','ur','ar'].includes(n)?n:'fr'}
+let book=null,Q={};const TR={};let wird=ls.get('wird',[]);let counts=ls.get('counts',{d:today(),c:{}});let steps=ls.get('steps',[]);
+if(counts.d!==today())counts={d:today(),c:{}};
+let showUr=ls.get('showUr',false);
+const t=k=>UI[lang][k]??UI.fr[k];
+const L=o=>o[lang]||o.fr;
+let FL=[],FI={},FS={};
+const sec=id=>book.sections.find(s=>s.id===id);
+const hasTr=id=>lang==='ur'||(TR[lang]&&TR[lang][id]&&Object.keys(TR[lang][id]).length>0);
+const AYA=/([؀-ۿݐ-ݿ])O/g;
+function fmt(s,isAr){let h=esc(s);h=h.replace(/⁽([^⁾]*)⁾/g,'<sup>$1</sup>');h=h.replace(/⟦([^⟧]*)⟧/g,(m,a)=>'<span class="ari" lang="ar" dir="rtl">'+a.replace(AYA,'$1 ۝')+'</span>');if(isAr)h=h.replace(AYA,'$1 ۝');return h}
+function txt(sid,i){const b=book.blocks[sid][i];if(lang!=='ur'&&TR[lang]?.[sid]?.[i]!=null)return TR[lang][sid][i];return b.x}
+function title(s){return s[lang]||s.ur}
+const clean=x=>x.replace(/⟦([^⟧]*)⟧/g,'$1').replace(/⁽[^⁾]*⁾/g,'').replace(/[‘’“”"]/g,'').replace(/^[\s({]*(?:\d+|[ivx]+)\s*[.۔)]\s*/i,'').replace(/[{}]/g,'').replace(/^\((.*)\)$/,'$1').replace(/[:：]\s*$/,'').trim();
+function ftitle(f){if(f.h>=0)return clean(txt(f.s,f.h));return FS[f.s].length===1?title(sec(f.s)):t('intro')}
+const fkick=f=>f.k>=0?clean(txt(f.s,f.k)):'';
+const chapLabel=s=>s.k==='chap'?t('chap')+' '+s.n:s.k==='sub'?t('chap')+' '+s.n:'';
+const fOf=(sid,i)=>(FS[sid]||[]).find(f=>i>=f.a&&i<f.z);
+const plural=n=>n+' '+(n===1?t('inv1'):t('inv'));
+function firstAr(f){const bl=book.blocks[f.s];for(let i=f.a;i<f.z;i++){const b=bl[i];if(b.yx)return b.yx;if(b.ar&&!/^h/.test(b.t)&&(Q[f.s]?.[i]||!/^(اعوذ|بسم)/.test(norm(b.x).replace(/^[^ا-ی]+/,'')))){const q=Q[f.s]?.[i];return(q?q.v[0].ar:b.x).replace(/[⟦⟧]|⁽[^⁾]*⁾/g,'').replace(/O(?=\s|$)/g,'').replace(/\([^()]*\d[^()]*\)/g,'').trim().slice(0,90)}}return ''}
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)}
+function save(){ls.set('wird',wird);ls.set('counts',counts);ls.set('steps',steps);$('#wn').textContent=wird.length}
+const ICON={star:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.9 7.4.3-5.8 4.6 2 7.2L12 16.8 5.8 21l2-7.2L2 9.2l7.4-.3z"/></svg>',star0:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l2.6 6.9 7.4.3-5.8 4.6 2 7.2L12 16.8 5.8 21l2-7.2L2 9.2l7.4-.3z"/></svg>',copy:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',reset:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'};
+function ring(n,tg,sz){const p=tg?Math.min(1,n/tg):0,r=sz/2-3,c=2*Math.PI*r;return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="3"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`}
+function cntBtn(id,tg){const n=counts.c[id]||0;return `<button class="cnt${tg&&n>=tg?' done':''}" data-c="${id}" data-tg="${tg||0}" aria-label="tasbīḥ">${ring(n,tg,32)}<span><b>${n}</b>${tg?` <span class="tg">/ ${tg}</span>`:''}</span></button>`}
+const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const QS={ur:'عرفان القرآن، شیخ الاسلام ڈاکٹر محمد طاہرالقادری',en:'The Manifest Qur’ān, Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri',fr:'Traduction française d’après The Manifest Qur’ān du Shaykh-ul-Islām',ex:{ur:'اقتباس',en:'excerpt',fr:'extrait'}};
+function qAr(p){return (p.pre?`<span class="qpre">${fmt(p.pre,true)}</span> `:'')+p.v.map(v=>esc(v.ar)+' <span class="vn">﴿'+AN(v.k.split(':')[1])+'﴾</span>').join(' ')+(p.post?` <span class="qpost">${esc(p.post)}</span>`:'')}
+function qHead(sid,i){const p=Q[sid]?.[i];if(!p)return '';return `<div class="qref"><span>${esc(p.sn[0])} · ${esc(p.ref)}</span><span class="ar">${esc(p.sn[1])}</span></div>`}
+function qTr(sid,i){const p=Q[sid]?.[i];if(!p||lang==='ar')return '';const l=lang==='ur'?'ur':lang;return `<div class="qtr${l==='ur'?' ur':''}"${l==='ur'?' lang="ur"':''}>${p.v.map(v=>`<p><sup>${esc(v.k.split(':')[1])}</sup>${esc(v[l]||v.en)}${v.part?` <em>(${QS.ex[l]})</em>`:''}</p>`).join('')}<span class="qs">${esc(QS[l])}</span></div>`}
+function duCard(sid,i,b,withSrc){if(b.yx)b={t:'p',x:b.yx,c:b.c};const id=sid+'.'+i,inW=wird.includes(id);const f=withSrc&&fOf(sid,i);return `<div class="du${b.t==='li'?' li':''}" id="b${i}">${qHead(sid,i)}<p class="ar${b.t==='poem'?' poem':''}${Q[sid]?.[i]?' qar':''}" lang="ar" dir="rtl">${Q[sid]?.[i]?qAr(Q[sid][i]):(b.n&&b.t==='li'?b.n+'. ':'')+fmt(b.x,true)}</p><footer>${f?`<a class="wsrc" href="#f-${f.s}-${f.a}-b${i}">${esc(ftitle(f))}</a>`:''}<button class="ib" data-cp="${id}" title="${t('copy')}" aria-label="${t('copy')}">${ICON.copy}</button><button class="ib" data-w="${id}" aria-pressed="${inW}" title="${inW?t('rem'):t('add')}" aria-label="${inW?t('rem'):t('add')}">${inW?ICON.star:ICON.star0}</button>${(counts.c[id]||0)>0?`<button class="ib" data-r="${id}" title="${t('reset')}" aria-label="${t('reset')}">${ICON.reset}</button>`:''}${cntBtn(id,b.c)}</footer></div>`}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=(lang==='ur'||lang==='ar')?'rtl':'ltr';document.querySelectorAll('[data-ui]').forEach(e=>e.textContent=t(e.dataset.ui));$('#q').placeholder=t('q');document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
+/* ---------- cards ---------- */
+function nameInfo(f){const h=f.h,ux=book.blocks['165'][h].x;const ar=ux.replace(/^\s*\d+\s*[۔.]\s*/,'').split(/\s*(?:…|۔{2,})\s*/)[0].trim();const num=+(ux.match(/^\s*(\d+)/)||[])[1]||0;const p=clean(txt('165',h)).split(/\s*(?:…|۔{2,}|\.{3,})\s*/);const bx=clean(txt('165',h+1)).split(/\s*[:：]\s*/);const ben=bx.find(x=>x&&!/^(Yā|یَا|يا|یا)\s/.test(x))||'';return{ar,num,lt:p[0]||'',mean:p[1]||'',ben}}
+function nameCard(f){const n=nameInfo(f);return `<a class="nc" href="#f-${f.s}-${f.a}" data-nf="${f.n.join(' ')}" data-txt="${esc((n.lt+' '+n.mean+' '+n.ben+' '+n.ar).toLowerCase())}"><i>${n.num}</i><span class="an" lang="ar" dir="rtl">${esc(n.ar)}</span>${lang!=='ar'?`<b>${esc(n.lt)}</b>`:''}<span>${esc(n.mean)}</span>${n.ben?`<em>${esc(n.ben)}</em>`:''}</a>`}
+function fcard(f,o={}){if(f.s==='165'&&!o.plain)return nameCard(f);const s=sec(f.s);const k=o.kick===false?'':(o.kick||fkick(f)||(chapLabel(s)?chapLabel(s)+' · '+title(s):title(s)));const ar=firstAr(f);const id=f.s+'-'+f.a;const dn=steps.includes(id);return `<a class="fc${dn?' done':''}" href="#f-${id}">${o.num!=null?`<span class="sn">${dn?ICON.check:o.num}</span>`:''}${k?`<small>${esc(k)}</small>`:''}<b>${esc(ftitle(f))}</b>${ar?`<span class="fa" lang="ar" dir="rtl">${esc(ar)}</span>`:''}${f.c?`<em>${plural(f.c)}</em>`:''}</a>`}
+function partsHTML(){const S=book.sections;const parts=[];let cur=null;S.forEach(s=>{if(s.k==='part'){cur={p:s,items:[]};parts.push(cur)}else if(cur&&s.k!=='intro'&&s.k!=='sub')cur.items.push(s)});
+return parts.map(({p,items})=>`<div class="part"><h3><span>${t('part')} ${p.n}</span>${esc(title(p))}</h3>${items.map(s=>{const fs=chapFiches(s);const nc=fs.reduce((a,f)=>a+f.c,0);return `<a class="ch" href="#c-${s.id}"><i>${esc(s.n)}</i><span><b>${esc(title(s))}</b>${lang!=='ur'?`<small>${esc(s.ur)}</small>`:''}</span><em class="st">${fs.length>1?fs.length+' '+t('pages'):plural(nc)}</em></a>`}).join('')}</div>`).join('')}
+function chapFiches(s){if(s.len)return FS[s.id]||[];return book.sections.filter(x=>x.k==='sub'&&x.n.startsWith(s.n+'.')).flatMap(x=>FS[x.id]||[])}
+/* ---------- pages ---------- */
+function renderHome(){
+const last=ls.get('last',null),lf=last&&FI[last];
+let td='';if(wird.length||lf){const items=wird.map(id=>{const[s,i]=id.split('.');return book.blocks[s]?.[+i]}).filter(Boolean);const done=wird.filter((id,k)=>items[k]&&(counts.c[id]||0)>=(items[k].c||1)).length;
+td=`<div class="today">${wird.length?`<a class="tw" href="#wird"><svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="48" cy="48" r="42" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${2*Math.PI*42*done/Math.max(1,wird.length)} 999" transform="rotate(-90 48 48)"/></svg><span><small>${esc(t('mywird'))}</small><b>${done} / ${wird.length} ${esc(t('done'))}</b></span></a>`:''}${lf?`<a class="tw" href="#f-${last}"><span><small>${esc(t('resume'))}</small><b>${esc(ftitle(lf))}</b></span></a>`:''}</div>`}
+$('#h-today').innerHTML=td;
+const fri=new Date().getDay()===5;
+$('#h-mom').innerHTML=MOMS.map(m=>{const o=m.tag?NEEDS[m.tag]:m;const n=m.tag?FL.filter(f=>f.m.includes(m.tag)).length:0;return `<a class="tile${m.tag==='friday'&&fri?' hl':''}" href="#${m.go}"><span class="w" lang="ar" dir="rtl">${esc(o.w)}</span><b>${esc(L(o))}</b>${n?`<small>${n} ${t('pages')}</small>`:''}</a>`}).join('');
+$('#h-need').innerHTML=Object.keys(NEEDS).filter(k=>k!=='prayer'&&k!=='friday').map(k=>{const n=FL.filter(f=>f.n.includes(k)).length;return `<a class="tile" href="#t-${k}"><span><b>${esc(L(NEEDS[k]))}</b><small>${n} ${t('pages')}</small></span><span class="w" lang="ar" dir="rtl">${esc(NEEDS[k].w)}</span></a>`}).join('');
+$('#h-names').innerHTML=(FS['165']||[]).map(f=>{const n=nameInfo(f);return `<a href="#f-165-${f.a}" lang="ar" title="${esc(n.lt+' · '+n.mean)}">${esc(n.ar)}</a>`}).join('');
+$('#h-path').innerHTML=PATHS.map(p=>pathCard(p)).join('');
+$('#h-intro').innerHTML=book.sections.filter(s=>s.k==='intro').map(s=>`<a class="btn ghost" href="#c-${s.id}">${esc(title(s))}</a>`).join('');
+$('#h-book').innerHTML=partsHTML();
+let st='';for(let k=0;k<16;k++)st+=`<use href="#${k%2?'pt2':'pt'}" transform="rotate(${k*22.5} 200 200)"/>`;$('#stars').innerHTML=st}
+function pathCard(p){const fs=FS[p.s]||[];const n=fs.filter(f=>steps.includes(f.s+'-'+f.a)).length;const nx=fs.find(f=>!steps.includes(f.s+'-'+f.a))||fs[0];return `<div class="tile pc"><span class="w" lang="ar" dir="rtl">${esc(p.w)}</span><b>${esc(L(p))}</b><small>${n} / ${fs.length} ${t('steps')}</small><span class="bar"><i style="width:${100*n/Math.max(1,fs.length)}%"></i></span><span class="pa"><a class="btn" href="#f-${nx.s}-${nx.a}">${n?t('cont'):t('begin')}</a><a class="more" href="#parcours">${esc(t('chap')+' '+sec(p.s).n)}</a></span></div>`}
+function head(k,h,lede,extra){return `<div class="chead">${k?`<div class="k">${k}</div>`:''}<h1>${h}</h1>${lede?`<p class="lede" style="margin:8px 0 0">${lede}</p>`:''}${extra||''}</div>`}
+function renderBook(){$('#page').innerHTML=head('',esc(t('h_book')),esc(t('book_lede')))+`<div class="intro" style="margin-top:18px">${book.sections.filter(s=>s.k==='intro').map(s=>`<a class="btn ghost" href="#c-${s.id}">${esc(title(s))}</a>`).join('')}</div><div class="parts">${partsHTML()}</div>`}
+function partOf(s){return [...book.sections.slice(0,book.sections.indexOf(s))].reverse().find(x=>x.k==='part')}
+function renderChapter(sid){const s=sec(sid);if(!s){location.replace('#livre');return}if(sid==='165'){location.replace('#noms');return}
+if(s.k==='sub'){const p=book.sections.find(x=>x.k==='chap'&&s.n.startsWith(x.n+'.'));if(p&&!p.len){location.replace('#c-'+p.id);return}}
+const fs=chapFiches(s);if(!fs.length){location.replace('#livre');return}if(fs.length===1){location.replace('#f-'+fs[0].s+'-'+fs[0].a);return}
+const pt=partOf(s);const nc=fs.reduce((a,f)=>a+f.c,0);const path=PATHS.find(p=>p.s===sid);
+let h=head(`<a href="#livre">${esc(t('book'))}</a>${pt?' · '+esc(t('part')+' '+pt.n):''}`,esc((chapLabel(s)?chapLabel(s)+' · ':'')+title(s)),esc(fs.length+' '+t('pages')+' · '+plural(nc)));
+if(path){const n=fs.filter(f=>steps.includes(f.s+'-'+f.a)).length;h+=`<div class="pbar"><span class="bar"><i style="width:${100*n/fs.length}%"></i></span><small>${n} / ${fs.length} ${t('steps')}</small></div>`}
+let lastSub=null;h+='<div class="fgrid" style="margin-top:20px">';
+fs.forEach((f,k)=>{if(f.s!==sid&&f.s!==lastSub){lastSub=f.s;const ss=sec(f.s);h+=`</div><h2 class="grp">${esc(ss.n+' · '+title(ss))}</h2><div class="fgrid">`}h+=fcard(f,{kick:fkick(f)||false,num:path?k+1:null})});h+='</div>';
+const R=book.sections.filter(x=>x.k==='intro'||(x.k==='chap'));const ix=R.indexOf(s);
+h+=`<div class="pn">${ix>0?`<a href="#c-${R[ix-1].id}">← ${esc(title(R[ix-1]))}</a>`:'<span></span>'}${ix>=0&&ix<R.length-1?`<a href="#c-${R[ix+1].id}">${esc(title(R[ix+1]))} →</a>`:''}</div>`;
+$('#page').innerHTML=h;scrollTo(0,0)}
+function bodyHTML(sid,a,z,skip){const bl=book.blocks[sid],tr=hasTr(sid);let h='';for(let i=a;i<z;i++){if(i===skip)continue;const b=bl[i];if(b.qt!=null&&Q[sid]?.[b.qt]){h+=qTr(sid,b.qt);continue}if(b.ar&&!/^h[123]$/.test(b.t)){h+=duCard(sid,i,b);if(Q[sid]?.[i]&&Q[sid][i].tr==null)h+=qTr(sid,i);continue}const x=tr?txt(sid,i):b.x;if(b.yx){h+=`<h3 id="b${i}">${fmt(x)}</h3>`+duCard(sid,i,b);continue}const u=lang!=='ur'&&tr&&showUr&&TR[lang]?.[sid]?.[i]!=null?`<span class="ur" lang="ur">${fmt(b.x)}</span>`:'';
+if(b.t==='h1')h+=`<h1 class="p" id="b${i}">${fmt(x,b.ar)}</h1>`;else if(b.t==='h2'||b.t==='h3')h+=`<${b.t} id="b${i}">${fmt(x,b.ar)}</${b.t}>${u}`;else if(b.t==='li')h+=`<div class="li" id="b${i}"><i>${b.n?esc(b.n)+'.':'◆'}</i><div>${fmt(x)}${u}</div></div>`;else if(b.t==='ref')h+=`<p class="ref" id="b${i}">${fmt(x)}</p>`;else h+=`<p id="b${i}">${fmt(x)}${u}</p>`}return h}
+function renderFiche(id,bi){const f=FI[id];if(!f){location.replace('#livre');return}ls.set('last',id);const s=sec(f.s),tr=hasTr(f.s),pt=partOf(s);const bl=book.blocks[f.s];
+const chapS=s.k==='sub'?(book.sections.find(x=>x.k==='chap'&&s.n.startsWith(x.n+'.'))||s):s;const multi=chapFiches(chapS).length>1;
+let crumb=`<a href="#livre">${esc(t('book'))}</a>`+(multi?` › <a href="#c-${chapS.id}">${esc((chapLabel(chapS)?chapLabel(chapS)+' · ':'')+title(chapS))}</a>`:(pt?' › '+esc(t('part')+' '+pt.n):''));if(f.s==='165')crumb=`<a href="#noms">${esc(t('nav_names'))}</a>`;const kk=fkick(f);if(kk)crumb+=' › '+esc(kk);
+const ids=[];for(let i=f.a;i<f.z;i++){const b=bl[i];if((b.ar&&!/^h/.test(b.t))||b.yx)ids.push(f.s+'.'+i)}const allIn=ids.length&&ids.every(x=>wird.includes(x));
+const path=PATHS.find(p=>p.s===f.s);const dn=steps.includes(id);
+const tags=[...f.n,...f.m].map(k=>`<a class="chip" href="#t-${k}">${esc(L(NEEDS[k]))}</a>`).join('');
+let ttl=f.s==='165'?(()=>{const n=nameInfo(f);return `<span class="an1" lang="ar" dir="rtl">${esc(n.ar)}</span>${esc(lang==='ar'?n.mean:n.lt+' · '+n.mean)}`})():fmt(ftitle(f));
+const jumps=[];for(let i=f.a+1;i<f.z;i++){const b=bl[i];if(b.t==='h3'&&i!==f.h){const x=clean(tr?txt(f.s,i):b.x);if(x.length>3&&!/[:：]\s*$/.test((tr?txt(f.s,i):b.x).trim()))jumps.push(`<a class="chip" href="#f-${id}-b${i}">${esc(x)}</a>`)}}
+let h=`<div class="fwrap"><div class="chead"><div class="crumb">${crumb}</div><h1>${ttl}</h1><div class="chips">${f.c?`<span class="chip st0">${plural(f.c)}</span>`:''}${tags}</div><div class="opts">${ids.length?`<button class="btn ghost sm" data-addall="${id}"${allIn?' disabled':''}>${ICON.star0} ${esc(allIn?t('added_all'):t('add_all'))}</button>`:''}${path?`<button class="btn ${dn?'':'ghost '}sm" data-step="${id}" aria-pressed="${dn}">${ICON.check} ${esc(dn?t('marked'):t('mark'))}</button>`:''}${lang!=='ur'&&tr?`<label><input type="checkbox" id="sur" ${showUr?'checked':''}> ${t('show_ur')}</label>`:''}</div>${jumps.length>=3?`<nav class="jump" aria-label="${esc(t('jump'))}"><small>${esc(t('jump'))}</small>${jumps.join('')}</nav>`:''}</div>${!tr?`<div class="note">${esc(t('notr'))}</div>`:''}<div class="txt"${!tr?' lang="ur" dir="rtl" style="font-family:\'Noto Nastaliq Urdu\',serif;line-height:2.25;font-size:16px"':''}>${bodyHTML(f.s,f.a,f.z,f.h)}</div>`;
+const ix=FL.indexOf(f),pv=FL[ix-1],nx=FL[ix+1];
+h+=`<div class="pn">${pv?`<a href="#f-${pv.s}-${pv.a}"><small>← ${esc(t('prev'))}</small>${esc(ftitle(pv))}</a>`:'<span></span>'}${nx?`<a class="r" href="#f-${nx.s}-${nx.a}"><small>${esc(t('next'))} →</small>${esc(ftitle(nx))}</a>`:''}</div></div>`;
+$('#page').innerHTML=h;
+const sur=$('#sur');if(sur)sur.onchange=()=>{showUr=sur.checked;ls.set('showUr',showUr);const y=scrollY;renderFiche(id);scrollTo(0,y)};
+if(bi!=null){const el=document.getElementById('b'+bi);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}else scrollTo(0,0)}
+function renderTag(k){const o=NEEDS[k];if(!o){location.replace('#accueil');return}const fs=FL.filter(f=>f.n.includes(k)||f.m.includes(k));
+let h=`<div class="chead"><div class="k"><a href="#accueil">${esc(k==='prayer'||k==='friday'?t('h_mom'):t('h_need'))}</a></div><h1><span class="an1" lang="ar" dir="rtl">${esc(o.w)}</span>${esc(L(o))}</h1><p class="lede" style="margin:8px 0 0">${fs.length} ${t('pages')} · ${plural(fs.reduce((a,f)=>a+f.c,0))}</p></div>`;
+const oth=fs.filter(f=>f.s!=='165'),nm=fs.filter(f=>f.s==='165');if(oth.length)h+=`<div class="fgrid" style="margin-top:20px">${oth.map(f=>fcard(f)).join('')}</div>`;if(nm.length)h+=`<h2 class="grp">${esc(t('h_names'))} · ${nm.length}</h2><div class="ngrid">${nm.map(nameCard).join('')}</div>`;
+$('#page').innerHTML=h;scrollTo(0,0)}
+function renderNames(){const fs=FS['165']||[];const used=Object.keys(NEEDS).filter(k=>fs.some(f=>f.n.includes(k)));
+$('#page').innerHTML=`<div class="chead"><div class="k">${esc(t('chap')+' 7 · '+title(sec('165')))}</div><h1>${esc(t('h_names'))}</h1><p class="lede" style="margin:8px 0 0">${esc(t('names_lede'))}</p><div class="nfil"><input id="nq" type="search" placeholder="${esc(t('names_q'))}" autocomplete="off"><div class="chips"><button class="chip" data-nt="" aria-pressed="true">${esc(t('all'))}</button>${used.map(k=>`<button class="chip" data-nt="${k}" aria-pressed="false">${esc(L(NEEDS[k]))}</button>`).join('')}</div></div></div><div class="ngrid" id="ng" style="margin-top:20px">${fs.map(nameCard).join('')}</div>`;
+let tag='';const ap=()=>{const q=norm($('#nq').value.trim());document.querySelectorAll('#ng .nc').forEach(a=>{a.hidden=!((!tag||a.dataset.nf.split(' ').includes(tag))&&(!q||norm(a.dataset.txt).includes(q)))})};
+$('#nq').oninput=ap;document.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{tag=b.dataset.nt;document.querySelectorAll('[data-nt]').forEach(x=>x.setAttribute('aria-pressed',x===b));ap()});scrollTo(0,0)}
+function renderPaths(){let h=`<div class="chead"><h1>${esc(t('h_path'))}</h1><p class="lede" style="margin:8px 0 0">${esc(t('path_lede'))}</p></div>`;
+PATHS.forEach(p=>{const fs=FS[p.s]||[];const n=fs.filter(f=>steps.includes(f.s+'-'+f.a)).length;h+=`<section class="pth"><div class="ph"><span class="w" lang="ar" dir="rtl">${esc(p.w)}</span><div><h2 class="sec">${esc(L(p))}</h2><small>${esc(t('chap')+' '+sec(p.s).n+' · '+title(sec(p.s)))}</small></div><span class="pbar"><span class="bar"><i style="width:${100*n/Math.max(1,fs.length)}%"></i></span><small>${n} / ${fs.length} ${t('steps')}</small></span></div><ol class="stps">${fs.map((f,k)=>{const id=f.s+'-'+f.a,d=steps.includes(id);return `<li class="stp${d?' done':''}"><button class="k" data-step="${id}" aria-pressed="${d}" title="${esc(d?t('marked'):t('mark'))}" aria-label="${esc(t('step')+' '+(k+1)+' · '+(d?t('marked'):t('mark')))}">${d?ICON.check:k+1}</button><a href="#f-${id}"><b>${esc(ftitle(f))}</b>${fkick(f)?`<small>${esc(fkick(f))}</small>`:''}</a><em>${f.c?plural(f.c):''}</em></li>`}).join('')}</ol></section>`});
+$('#page').innerHTML=h}
+function renderWird(){const items=wird.map(id=>{const[s,i]=id.split('.');return{id,s,i:+i,b:book.blocks[s]?.[+i]}}).filter(x=>x.b);let h=`<div class="chead"><h1>${esc(t('mywird'))}</h1><p class="lede" style="margin:8px 0 0">${esc(t('wird_lede'))}</p></div>`;
+if(!items.length){$('#page').innerHTML=h+`<div class="empty" style="margin-top:20px">${esc(t('wird_empty'))}<div class="acts" style="justify-content:center"><a class="btn" href="#accueil">${esc(t('find'))}</a></div></div>`;return}
+const done=items.filter(x=>(counts.c[x.id]||0)>=(x.b.c||1)).length;const r=44,c=2*Math.PI*r;
+$('#page').innerHTML=h+`<div class="fwrap"><div class="wtop"><svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*done/items.length} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" font-size="22" fill="currentColor" font-family="EB Garamond,serif">${done}/${items.length}</text></svg><div><b>${esc(t('today'))}</b><span>${done} / ${items.length} ${esc(t('done'))}</span></div><button class="btn ghost" id="rd">${ICON.reset} ${esc(t('reset_day'))}</button></div>`+items.map(x=>duCard(x.s,x.i,x.b,true)).join('')+'</div>';
+$('#rd').onclick=()=>{counts.c={};save();renderWird()}}
+const norm=s=>s.normalize('NFD').replace(/[̀-ًͯ-ٰٟۖ-ۭـ]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ةۃ]/g,'ه').replace(/[ہھ]/g,'ه').replace(/[أإآٱ]/g,'ا').replace(/[⟦⟧⁽⁾]/g,'').toLowerCase();
+function renderSearch(q){$('#sh').textContent=t('res')+' « '+q+' »';const nq=norm(q.trim());if(nq.length<2){$('#res').innerHTML='';return}const out=[];
+for(const f of FL){if(out.length>=80)break;const bl=book.blocks[f.s];for(let i=f.a;i<f.z&&out.length<80;i++){const b=bl[i];const x=b.ar?b.x:(hasTr(f.s)?txt(f.s,i):b.x);const nx=norm(x);const p=nx.indexOf(nq);if(p<0)continue;const raw=x.replace(/[⟦⟧⁽⁾]/g,'');const st=Math.max(0,p-60);out.push(`<a href="#f-${f.s}-${f.a}-b${i}"><small>${esc(ftitle(f))}</small><span class="${b.ar?'ar':''}"${b.ar?' lang="ar"':''}>${st?'…':''}${esc(raw.slice(st,st+180))}…</span></a>`);break}}
+$('#res').innerHTML=out.length?out.join(''):`<p>${esc(t('none'))}</p>`}
+function route(){if(!book)return;const h=location.hash.slice(1)||'accueil';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));let m;const page=()=>$('#v-page').classList.add('on');const cur=x=>$(`nav a[href="#${x}"]`)?.setAttribute('aria-current','page');
+if((m=h.match(/^f-(\d+-\d+)(?:-b(\d+))?$/))){page();renderFiche(m[1],m[2]!=null?+m[2]:null);const f=FI[m[1]];if(f&&f.s==='165')cur('noms');else if(f&&PATHS.some(p=>p.s===f.s))cur('parcours');else cur('livre')}
+else if((m=h.match(/^s-(\d+)(?:-b(\d+))?$/))){const f=fOf(m[1],m[2]!=null?+m[2]:0);location.replace(f?`#f-${f.s}-${f.a}${m[2]!=null?'-b'+m[2]:''}`:'#livre')}
+else if((m=h.match(/^c-(\d+)$/))){page();cur(PATHS.some(p=>p.s===m[1])?'parcours':'livre');renderChapter(m[1])}
+else if((m=h.match(/^t-(\w+)$/))){page();renderTag(m[1])}
+else if(h==='livre'){page();cur('livre');renderBook();scrollTo(0,0)}
+else if(h==='noms'){page();cur('noms');renderNames()}
+else if(h==='parcours'){page();cur('parcours');renderPaths();scrollTo(0,0)}
+else if(h==='wird'){page();cur('wird');renderWird();scrollTo(0,0)}
+else if(h==='recherche'){$('#v-search').classList.add('on');renderSearch($('#q').value)}
+else{$('#v-home').classList.add('on');renderHome()}}
+async function loadLang(l){if(l==='ur'||TR[l])return;try{TR[l]=await (await fetch('data/tr-'+l+'.json')).json()}catch(e){TR[l]={}}}
+document.querySelector('.lang').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;ls.set('lang',lang);await loadLang(lang);applyLang();const y=scrollY;route();scrollTo(0,y)});
+$('#qf').addEventListener('submit',e=>{e.preventDefault();if(location.hash!=='#recherche')location.hash='recherche';else route()});
+let qt;$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{if($('#q').value.trim().length>=2){if(location.hash!=='#recherche')location.hash='recherche';else renderSearch($('#q').value)}},250)});
+document.addEventListener('click',async e=>{let b;
+if((b=e.target.closest('[data-scroll]'))){$(b.dataset.scroll)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+if((b=e.target.closest('[data-c]'))){const id=b.dataset.c,tg=+b.dataset.tg;counts.c[id]=(counts.c[id]||0)+1;save();const n=counts.c[id];b.querySelector('b').textContent=n;b.querySelector('svg').outerHTML=ring(n,tg,32);if(tg&&n>=tg){b.classList.add('done');if(n===tg)navigator.vibrate?.(40)}else navigator.vibrate?.(8);const f=b.parentElement;if(!f.querySelector('[data-r]')){b.insertAdjacentHTML('beforebegin',`<button class="ib" data-r="${id}" title="${t('reset')}" aria-label="${t('reset')}">${ICON.reset}</button>`)}if(location.hash==='#wird'&&tg&&n===tg)renderWird();return}
+if((b=e.target.closest('[data-r]'))){delete counts.c[b.dataset.r];save();const c=b.parentElement.querySelector('[data-c]');c.classList.remove('done');c.querySelector('b').textContent='0';c.querySelector('svg').outerHTML=ring(0,+c.dataset.tg,32);b.remove();if(location.hash==='#wird')renderWird();return}
+if((b=e.target.closest('[data-w]'))){const id=b.dataset.w;const i=wird.indexOf(id);if(i>=0){wird.splice(i,1);toast(t('removed'))}else{wird.push(id);toast(t('added'))}save();if(location.hash==='#wird'){renderWird();return}const on=wird.includes(id);b.setAttribute('aria-pressed',on);b.innerHTML=on?ICON.star:ICON.star0;b.title=on?t('rem'):t('add');return}
+if((b=e.target.closest('[data-addall]'))){const f=FI[b.dataset.addall];for(let i=f.a;i<f.z;i++){const x=book.blocks[f.s][i];const id=f.s+'.'+i;if(((x.ar&&!/^h/.test(x.t))||x.yx)&&!wird.includes(id))wird.push(id)}save();toast(t('added_all'));const y=scrollY;renderFiche(b.dataset.addall);scrollTo(0,y);return}
+if((b=e.target.closest('[data-step]'))){const id=b.dataset.step;const i=steps.indexOf(id);if(i>=0)steps.splice(i,1);else{steps.push(id);toast(t('marked'))}save();const y=scrollY;route();scrollTo(0,y);return}
+if((b=e.target.closest('[data-cp]'))){const[s,i]=b.dataset.cp.split('.');const qp=Q[s]?.[i];try{await navigator.clipboard.writeText(qp?(qp.pre?qp.pre.replace(/[⁽⁾{}]/g,'').replace(AYA,'$1 ۝')+' ':'')+qp.v.map(v=>v.ar+' ﴿'+AN(v.k.split(':')[1])+'﴾').join(' '):(book.blocks[s][+i].yx||book.blocks[s][+i].x).replace(/[⁽⁾]/g,'').replace(AYA,'$1 ۝'));toast(t('copied'))}catch(err){}}});
+addEventListener('hashchange',route);
+applyLang();
+(async()=>{const r=await fetch('data/book.json');book=await r.json();try{Q=await (await fetch('data/quran.json')).json()}catch(e){Q={}}
+FL=book.fiches;FL.forEach(f=>{FI[f.s+'-'+f.a]=f;(FS[f.s]=FS[f.s]||[]).push(f);if(f.s==='165'&&f.h>=0){const b=book.blocks['165'][f.h+1];if(b&&b.t==='h3'&&b.x.includes(':')){b.yx=b.x.split(':').pop().trim();b.c=100;f.c+=1}}});
+await loadLang(lang);$('#load').remove();save();route()})();
+}
+</script>
+</body>
+</html>
